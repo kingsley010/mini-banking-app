@@ -25,14 +25,14 @@ public class CustomerMenu {
 
             switch (choice) {
                 case 1:
-                    System.out.println(Colors.GREEN + "💰 Balance: " + account.getBalance() + Colors.RESET);
+                    System.out.println(Colors.GREEN + "Balance: " + account.getBalance() + Colors.RESET);
                     break;
 
                 case 2:
                     System.out.print("Enter deposit amount: ");
-                    double dep = Double.parseDouble(scanner.nextLine());
-                    account.deposit(dep);
-                    System.out.println(Colors.BLUE + "✅ Deposit successful!" + Colors.RESET);
+                    double deposit = Double.parseDouble(scanner.nextLine());
+                    account.deposit(deposit);
+                    System.out.println(Colors.BLUE + "Deposit successful!" + Colors.RESET);
                     break;
 
                 case 3:
