@@ -1,5 +1,9 @@
 package com.bptn.mini_banking_app.service;
 
+import java.util.HashMap;
+import java.util.Map;
+import com.bptn.mini_banking_app.model.Account;
+
 public class BankService {
 	
 	private Map<Integer, Account> accounts = new HashMap<>();
@@ -7,10 +11,10 @@ public class BankService {
 
     public Account createAccount(String owner) {
 
-        Account acc = new Account(nextId++, owner);
-        accounts.put(acc.getId(), acc);
+        Account account = new Account(nextId++, owner);
+        accounts.put(account.getId(), account);
 
-        return acc;
+        return account;
     }
 
     public Account getAccount(int id) {
