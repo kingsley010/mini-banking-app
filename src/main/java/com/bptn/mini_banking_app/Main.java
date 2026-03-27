@@ -20,6 +20,54 @@ public class Main {
           MenuUI.showMainMenu();
 
           int choice = scanner.nextInt();
+          
+          switch(choice) {
+		          case 1:
+		              System.out.print("Enter owner name: ");
+		              scanner.nextLine();
+		              String name = scanner.nextLine();
+		
+		             
+		              break;
+		
+		          case 2:
+		        	  System.out.print("Accounts!");
+		              break;
+		
+		          case 3:
+		
+		              System.out.print("Account ID: ");
+		              break;
+		
+		          case 4:
+		
+		              System.out.print("Account ID: ");
+		              break;
+		
+		          case 5:
+		
+		              System.out.print("From Account: ");
+		              int from = scanner.nextInt();
+		
+		              System.out.print("To Account: ");
+		              int to = scanner.nextInt();
+		
+		              System.out.print("Amount: ");
+		              double amount = scanner.nextDouble();
+		
+		             
+		              break;
+		
+		          case 6:
+		
+		              System.out.print("Account ID: ");
+		              int id = scanner.nextInt();
+		              break;
+		
+		          case 7:
+		              running = false;
+		              break;
+          }
 
 
       }
