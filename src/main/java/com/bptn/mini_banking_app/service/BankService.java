@@ -9,6 +9,10 @@ public class BankService {
 	private Map<Integer, Account> accounts = new HashMap<>();
     private int nextId = 1;
 
+    /**
+     * @param owner
+     * @return account
+     */
     public Account createAccount(String owner) {
 
         Account account = new Account(nextId++, owner);
@@ -17,6 +21,10 @@ public class BankService {
         return account;
     }
 
+    /**
+     * @param id
+     * @return accounts
+     */
     public Account getAccount(int id) {
         return accounts.get(id);
     }
