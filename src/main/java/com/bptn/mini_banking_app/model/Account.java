@@ -3,6 +3,8 @@ package com.bptn.mini_banking_app.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.bptn.mini_banking_app.ui.Colors;
+
 public class Account {
 
     private int id;
@@ -34,6 +36,9 @@ public class Account {
     }
 
     public void deposit(double amount) {
+    	if (amount <= 0) {
+    		System.out.println(Colors.RED + "Invalid!, please use a valid amount" + Colors.RESET);
+    	}
         balance += amount;
         transactions.add(new Transaction("DEPOSIT", amount));
     }

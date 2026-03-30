@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 import com.bptn.mini_banking_app.model.Account;
 import com.bptn.mini_banking_app.service.BankService;
+import com.bptn.mini_banking_app.util.InputValidationHelper;
 
 public class CustomerMenu {
 
@@ -28,8 +29,7 @@ public class CustomerMenu {
                     System.out.println(Colors.GREEN + "Balance: " + account.getBalance() + Colors.RESET);
                     break;
                 case 2:
-                    System.out.print("Enter deposit amount: ");
-                    double deposit = Double.parseDouble(scanner.nextLine());
+                	double deposit = InputValidationHelper.getValidDouble(scanner, "Enter deposit amount: ");
                     account.deposit(deposit);
                     System.out.println(Colors.BLUE + "Deposit successful!" + Colors.RESET);
                     break;
