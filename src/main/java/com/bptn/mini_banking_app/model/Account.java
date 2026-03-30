@@ -9,7 +9,7 @@ public class Account {
     private String owner;
     private double balance;
 
-    private List<String> transactions = new ArrayList<>();
+    private List<Transaction> transactions = new ArrayList<>();
 
     public Account(int id, String owner) {
         this.id = id;
@@ -29,24 +29,26 @@ public class Account {
         return balance;
     }
 
-    public List<String> getTransactions() {
+    public List<Transaction> getTransactions() {
         return transactions;
     }
 
     public void deposit(double amount) {
         balance += amount;
-        transactions.add("Deposit: +" + amount);
+        transactions.add(new Transaction("DEPOSIT", amount));
     }
 
     public boolean withdraw(double amount) {
-
         if (amount > balance) {
         	return false;
-        }
-
+        };
+        
         balance -= amount;
-        transactions.add("Withdraw: -" + amount);
+        transactions.add(new Transaction("WITHDRAW", amount));
         return true;
     }
 
+    public void recordFailedTransaction(String type, double amount, String reason) {
+        transactions.add(new Transaction(type + " FAILED (" + reason + ")", amount));
+    }
 }

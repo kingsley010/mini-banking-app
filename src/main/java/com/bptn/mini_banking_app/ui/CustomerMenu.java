@@ -27,19 +27,22 @@ public class CustomerMenu {
                 case 1:
                     System.out.println(Colors.GREEN + "Balance: " + account.getBalance() + Colors.RESET);
                     break;
-
                 case 2:
                     System.out.print("Enter deposit amount: ");
                     double deposit = Double.parseDouble(scanner.nextLine());
                     account.deposit(deposit);
                     System.out.println(Colors.BLUE + "Deposit successful!" + Colors.RESET);
                     break;
-
                 case 3:
                     System.out.print("Enter withdrawal amount: ");
-                    double withdraw = Double.parseDouble(scanner.nextLine());
+                    double withdrawAmount = Double.parseDouble(scanner.nextLine());
+                    if (account.withdraw(withdrawAmount))
+                        System.out.println(Colors.YELLOW + "Withdrawal successful!" + Colors.RESET);
+                    else {
+                        System.out.println(Colors.RED + "Insufficient funds!" + Colors.RESET);
+                        account.recordFailedTransaction("WITHDRAW", withdrawAmount, "Insufficient funds");
+                    }
                     break;
-
                 case 4:
                     System.out.print("Enter recipient Account ID: ");
                     int toId = Integer.parseInt(scanner.nextLine());
