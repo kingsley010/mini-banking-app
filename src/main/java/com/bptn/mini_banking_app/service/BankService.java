@@ -25,6 +25,7 @@ public class BankService {
     }
 	
     /**
+     * CREATE ACCOUNT
      * @param owner
      * @return account
      */
@@ -37,22 +38,25 @@ public class BankService {
     }
     
     /**
+     * FINDBYID
      * @param id
      * @return account
      */
-    public AccountModel findById(int id) { 
-    	return accountModels.get(id);
+    public AccountModel findById(String accountNumber) { 
+    	return accountModels.get("accountNumber");
     }
 
     /**
+     * GET ACCOUNT
      * @param id
      * @return accounts
      */
-    public AccountModel getAccount(int id) {
-        return accountModels.get(id);
+    public AccountModel getAccount(String accountNumber) {
+        return accountModels.get("accountNumber");
     }
     
     /**
+     * GET ALL ACCOUNTS
      * @param 
      * @return accounts
      */
@@ -61,6 +65,7 @@ public class BankService {
     }
     
     /**
+     * TRANSFER
      * @param 
      * @return accounts
      */
