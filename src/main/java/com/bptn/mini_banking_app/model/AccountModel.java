@@ -39,7 +39,7 @@ public class AccountModel {
     		System.out.println(ColorsUI.RED + "Invalid!, please use a valid amount" + ColorsUI.RESET);
     	}
         balance += amount;
-        transactionModels.add(new TransactionModel("DEPOSIT", amount));
+        transactionModels.add(new TransactionModel("CREDIT", amount));
     }
 
     public void externalTransfer(double amount) {
@@ -55,7 +55,7 @@ public class AccountModel {
         };
         
         balance -= amount;
-        transactionModels.add(new TransactionModel("WITHDRAW", amount));
+        transactionModels.add(new TransactionModel("DEBIT", amount));
         return true;
     }
 
