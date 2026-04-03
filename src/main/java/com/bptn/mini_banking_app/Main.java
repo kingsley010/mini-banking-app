@@ -2,26 +2,27 @@ package com.bptn.mini_banking_app;
 
 import java.util.Scanner;
 
-import com.bptn.mini_banking_app.model.Account;
+import com.bptn.mini_banking_app.model.AccountModel;
 import com.bptn.mini_banking_app.service.BankService;
-import com.bptn.mini_banking_app.ui.Colors;
-import com.bptn.mini_banking_app.ui.CustomerMenu;
-import com.bptn.mini_banking_app.util.ScreenUtils;
+import com.bptn.mini_banking_app.ui.ColorsUI;
+import com.bptn.mini_banking_app.ui.CustomerMenuUI;
+import com.bptn.mini_banking_app.util.ScreenUtil;
 
 public class Main {
 
   public static void main(String[] args) {
 
       Scanner scanner = new Scanner(System.in);
-      BankService bank = new BankService();
-      Account account = new Account(1, "Kingsley");
+      AccountModel accountModel = new AccountModel(1, "Kingsley");
+      BankService bank = new BankService(accountModel);
+      System.out.println("MY_ACCOUNT: " + accountModel.getId());
 
       boolean running = true;
 
       while (running) {
 
-          ScreenUtils.clearScreen();
-          CustomerMenu.show(bank, account);
+          ScreenUtil.clearScreen();
+          CustomerMenuUI.show(bank, accountModel);
 
           int choice = scanner.nextInt();
           
@@ -31,12 +32,12 @@ public class Main {
 	                    scanner.nextLine();
 	                    String name = scanner.nextLine();
 
-	                    Account acc = bank.createAccount(name);
+	                    AccountModel acc = bank.createAccount(name);
 
-	                    System.out.println(Colors.GREEN +
+	                    System.out.println(ColorsUI.GREEN +
 	                            "Account created! ID: " + acc.getId() +
-	                            Colors.RESET);
-	                    ScreenUtils.pause();
+	                            ColorsUI.RESET);
+	                    ScreenUtil.pause();
 	                    break;
 
 		          case 2:

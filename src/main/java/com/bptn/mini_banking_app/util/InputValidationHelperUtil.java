@@ -1,9 +1,9 @@
 package com.bptn.mini_banking_app.util;
 
 import java.util.Scanner;
-import com.bptn.mini_banking_app.ui.Colors;
+import com.bptn.mini_banking_app.ui.ColorsUI;
 
-public class InputValidationHelper {
+public class InputValidationHelperUtil {
 	Scanner scanner = new Scanner(System.in);
 	public static double getValidDouble(Scanner scanner, String message) {
 	    while (true) {
@@ -12,9 +12,9 @@ public class InputValidationHelper {
 	            double value = Double.parseDouble(scanner.nextLine());
 	            if (value > 0) return value;
 
-	            System.out.println(Colors.RED + "Amount must be greater than 0." + Colors.RESET);
+	            System.out.println(ColorsUI.RED + "Amount must be greater than 0." + ColorsUI.RESET);
 	        } catch (NumberFormatException e) {
-	            System.out.println(Colors.RED + "Invalid input! Please enter a valid amount." + Colors.RESET);
+	            System.out.println(ColorsUI.RED + "Invalid input! Please enter a valid amount." + ColorsUI.RESET);
 	        }
 	    }
 	}

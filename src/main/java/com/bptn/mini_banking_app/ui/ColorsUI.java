@@ -1,6 +1,6 @@
 package com.bptn.mini_banking_app.ui;
 
-public class Colors {
+public class ColorsUI {
 
     public static final String RESET = "\u001B[0m";
 

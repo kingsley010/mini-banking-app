@@ -1,6 +1,6 @@
 package com.bptn.mini_banking_app.util;
 
-public class ScreenUtils {
+public class ScreenUtil {
 
     public static void clearScreen() {
         System.out.print("\033[H\033[2J");
