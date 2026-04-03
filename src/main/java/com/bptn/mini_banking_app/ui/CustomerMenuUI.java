@@ -23,7 +23,15 @@ public class CustomerMenuUI {
             System.out.println("6. Logout" + ColorsUI.RESET);
             System.out.print(ColorsUI.YELLOW + "Choose option: " + ColorsUI.RESET);
 
-            int choice = Integer.parseInt(scanner.nextLine());
+            int choice;
+            
+            try {
+                choice = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println(ColorsUI.RED + 
+                    "Invalid input! Please enter a number from the list." + ColorsUI.RESET);
+                continue; 
+            }
 
             switch (choice) {
                 case 1:
@@ -60,8 +68,8 @@ public class CustomerMenuUI {
                         String type = transaction.getType();
                         String color;
                         if (type.contains("FAILED")) color = ColorsUI.RED;
-                        else if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
-                        else if (type.startsWith("TRANSFER")) color = ColorsUI.GREEN;
+                        if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
+                        if (type.startsWith("TRANSFER")) color = ColorsUI.GREEN;
                         else if (type.startsWith("DEPOSIT")) color = ColorsUI.BLUE;
                         else color = ColorsUI.RESET;
 
