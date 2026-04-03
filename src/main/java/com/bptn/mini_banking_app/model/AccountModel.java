@@ -4,13 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.bptn.mini_banking_app.ui.ColorsUI;
+import com.bptn.mini_banking_app.util.TransactionType;
 
 public class AccountModel {
 
     private String accountNumber;
     private String owner;
     private double balance;
-    private List<TransactionModel> transactionModels = new ArrayList<>();
+    private List<TransactionModel> transactions = new ArrayList<>();
 
     public AccountModel(String accountNumber, String owner) {
         this.accountNumber = accountNumber;
@@ -31,7 +32,7 @@ public class AccountModel {
     }
 
     public List<TransactionModel> getTransactions() {
-        return transactionModels;
+        return transactions;
     }
 
     public void personalDeposit(double amount) {
@@ -39,14 +40,14 @@ public class AccountModel {
     		System.out.println(ColorsUI.RED + "Invalid!, please use a valid amount" + ColorsUI.RESET);
     	}
         balance += amount;
-        transactionModels.add(new TransactionModel("CREDIT", amount));
+        transactions.add(new TransactionModel("CREDIT", amount, TransactionType.CREDIT));
     }
 
     public void externalTransfer(double amount) {
     	if (amount <= 0) {
     		System.out.println(ColorsUI.RED + "Invalid!, please use a valid amount to transfer" + ColorsUI.RESET);
     	}
-        transactionModels.add(new TransactionModel("TRANSFER", amount));
+        transactions.add(new TransactionModel("TRANSFER", amount, TransactionType.TRANSFER));
     }
     
     public boolean withdraw(double amount) {
@@ -55,11 +56,11 @@ public class AccountModel {
         };
         
         balance -= amount;
-        transactionModels.add(new TransactionModel("DEBIT", amount));
+        transactions.add(new TransactionModel("DEBIT", amount, TransactionType.DEBIT));
         return true;
     }
 
     public void recordFailedTransaction(String type, double amount, String reason) {
-        transactionModels.add(new TransactionModel(type + " FAILED (" + reason + ")", amount));
+        transactions.add(new TransactionModel(type + " FAILED (" + reason + ")", amount, TransactionType.FAILED));
     }
 }

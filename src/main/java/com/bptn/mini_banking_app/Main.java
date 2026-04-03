@@ -17,6 +17,11 @@ public class Main {
       BankService bank = new BankService(accountModel);
       System.out.println("MY_ACCOUNT: " + accountModel.getAccountNumber());
 
+      // Add mock accounts for transfers
+      bank.mockAccounts(new AccountModel("6101234567", "King"));
+      bank.mockAccounts(new AccountModel("5129876543", "Jeff"));
+      bank.mockAccounts(new AccountModel("3145556666", "Aquib"));
+      
       boolean running = true;
 
       while (running) {

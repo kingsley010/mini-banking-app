@@ -40,7 +40,7 @@ public class CustomerMenuUI {
                 case 2:
                 	double deposit = InputValidationHelperUtil.getValidDouble(scanner, "Enter deposit amount: ");
                     accountModel.personalDeposit(deposit);
-                    System.out.println(ColorsUI.BLUE + "Deposit successful!" + ColorsUI.RESET);
+                    System.out.println(ColorsUI.GREEN + "Deposit successful!" + ColorsUI.RESET);
                     break;
                 case 3:
                     double withdrawAmount = InputValidationHelperUtil.getValidDouble(scanner, "Enter withdrawal amount: ");
@@ -53,14 +53,7 @@ public class CustomerMenuUI {
                     }
                     break;
                 case 4:
-                    System.out.print("Enter recipient Account ID: ");
-                    int transferTo = Integer.parseInt(scanner.nextLine());
-                    System.out.print("Enter amount: ");
-                    double amount = Double.parseDouble(scanner.nextLine());
-                    if (bank.transfer(transferTo, amount))
-                        System.out.println(ColorsUI.GREEN + "Transfer successful!" + ColorsUI.RESET);
-                    else
-                        System.out.println(ColorsUI.RED + "Transfer failed!" + ColorsUI.RESET);
+                    bank.transfer(scanner);
                     break;
                 case 5:
                 	System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
@@ -68,8 +61,8 @@ public class CustomerMenuUI {
                         String type = transaction.getType();
                         String color;
                         if (type.contains("FAILED")) color = ColorsUI.RED;
-                        if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
-                        if (type.startsWith("TRANSFER")) color = ColorsUI.GREEN;
+                        else if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
+                        else if (type.startsWith("TRANSFER")) color = ColorsUI.GREEN;
                         else if (type.startsWith("DEPOSIT")) color = ColorsUI.BLUE;
                         else color = ColorsUI.RESET;
 
@@ -78,7 +71,8 @@ public class CustomerMenuUI {
                     }
                     break;
                 case 6:
-                    running = false;
+                	running = false;
+                    System.out.println(ColorsUI.GREEN + "Logging out... Goodbye!" + ColorsUI.RESET);
                     break;
                 default:
                     System.out.println(ColorsUI.RED + "Invalid choice!. Please choose a valid number from the list" + ColorsUI.RESET);
