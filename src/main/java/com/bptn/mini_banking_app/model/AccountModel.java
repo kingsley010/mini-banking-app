@@ -7,19 +7,19 @@ import com.bptn.mini_banking_app.ui.ColorsUI;
 
 public class AccountModel {
 
-    private int id;
+    private String accountNumber;
     private String owner;
     private double balance;
     private List<TransactionModel> transactionModels = new ArrayList<>();
 
-    public AccountModel(int id, String owner) {
-        this.id = id;
+    public AccountModel(String accountNumber, String owner) {
+        this.accountNumber = accountNumber;
         this.owner = owner;
         this.balance = 0;
     }
 
-    public int getId() {
-        return id;
+    public String getAccountNumber() {
+        return accountNumber;
     }
 
     public String getOwner() {

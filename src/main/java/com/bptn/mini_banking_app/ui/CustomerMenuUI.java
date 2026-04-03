@@ -3,6 +3,7 @@ package com.bptn.mini_banking_app.ui;
 import java.util.Scanner;
 
 import com.bptn.mini_banking_app.model.AccountModel;
+import com.bptn.mini_banking_app.model.TransactionModel;
 import com.bptn.mini_banking_app.service.BankService;
 import com.bptn.mini_banking_app.util.InputValidationHelperUtil;
 
@@ -54,8 +55,19 @@ public class CustomerMenuUI {
                         System.out.println(ColorsUI.RED + "Transfer failed!" + ColorsUI.RESET);
                     break;
                 case 5:
-                    System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
-                    
+                	System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
+                    for (TransactionModel t : accountModel.getTransactions()) {
+                        String type = t.getType();
+                        String color;
+                        if (type.contains("FAILED")) color = ColorsUI.RED;
+                        else if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
+                        else if (type.startsWith("TRANSFER")) color = ColorsUI.GREEN;
+                        else if (type.startsWith("DEPOSIT")) color = ColorsUI.BLUE;
+                        else color = ColorsUI.RESET;
+
+                        System.out.printf(color + "%s | %s | %.2f\n" + ColorsUI.RESET,
+                                t.getTimestamp(), t.getType(), t.getAmount());
+                    }
                     break;
 
                 case 6:

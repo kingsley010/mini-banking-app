@@ -15,7 +15,15 @@ public class TransactionModel {
         this.timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }
 
-    public String getType() { return type; }
-    public double getAmount() { return amount; }
-    public String getTimestamp() { return timestamp; }
+    public String getType() {
+    	return type;
+    }
+    
+    public double getAmount() {
+    	return amount;
+    }
+    
+    public String getTimestamp() {
+    	return timestamp;
+    }
 }

@@ -13,9 +13,9 @@ public class Main {
   public static void main(String[] args) {
 
       Scanner scanner = new Scanner(System.in);
-      AccountModel accountModel = new AccountModel(1, "Kingsley");
+      AccountModel accountModel = new AccountModel("6107484909", "Kingsley");
       BankService bank = new BankService(accountModel);
-      System.out.println("MY_ACCOUNT: " + accountModel.getId());
+      System.out.println("MY_ACCOUNT: " + accountModel.getAccountNumber());
 
       boolean running = true;
 
@@ -32,10 +32,10 @@ public class Main {
 	                    scanner.nextLine();
 	                    String name = scanner.nextLine();
 
-	                    AccountModel acc = bank.createAccount(name);
+	                    AccountModel acc = bank.createAccount(accountModel.getAccountNumber(),name);
 
 	                    System.out.println(ColorsUI.GREEN +
-	                            "Account created! ID: " + acc.getId() +
+	                            "Account created! ID: " + acc.getAccountNumber() +
 	                            ColorsUI.RESET);
 	                    ScreenUtil.pause();
 	                    break;
