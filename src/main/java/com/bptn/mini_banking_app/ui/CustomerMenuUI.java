@@ -56,8 +56,8 @@ public class CustomerMenuUI {
                     break;
                 case 5:
                 	System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
-                    for (TransactionModel t : accountModel.getTransactions()) {
-                        String type = t.getType();
+                    for (TransactionModel transaction : accountModel.getTransactions()) {
+                        String type = transaction.getType();
                         String color;
                         if (type.contains("FAILED")) color = ColorsUI.RED;
                         else if (type.startsWith("WITHDRAW")) color = ColorsUI.YELLOW;
@@ -66,14 +66,12 @@ public class CustomerMenuUI {
                         else color = ColorsUI.RESET;
 
                         System.out.printf(color + "%s | %s | %.2f\n" + ColorsUI.RESET,
-                                t.getTimestamp(), t.getType(), t.getAmount());
+                                transaction.getTimestamp(), transaction.getType(), transaction.getAmount());
                     }
                     break;
-
                 case 6:
                     running = false;
                     break;
-
                 default:
                     System.out.println(ColorsUI.RED + "Invalid choice!. Please choose a valid number from the list" + ColorsUI.RESET);
             }
