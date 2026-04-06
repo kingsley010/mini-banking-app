@@ -2,7 +2,6 @@ package com.bptn.mini_banking_app.model;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import com.bptn.mini_banking_app.ui.ColorsUI;
 import com.bptn.mini_banking_app.util.TransactionType;
 
@@ -10,12 +9,14 @@ public class AccountModel {
 
     private String accountNumber;
     private String owner;
+    private String pin;
     private double balance;
     private List<TransactionModel> transactions = new ArrayList<>();
 
-    public AccountModel(String accountNumber, String owner) {
+    public AccountModel(String accountNumber, String owner, String pin) {
         this.accountNumber = accountNumber;
         this.owner = owner;
+        this.pin = pin;
         this.balance = 0;
     }
 
@@ -25,6 +26,10 @@ public class AccountModel {
 
     public String getOwner() {
         return owner;
+    }
+    
+    public String getPin() {
+    	return pin;
     }
 
     public double getBalance() {

@@ -3,89 +3,122 @@ package com.bptn.mini_banking_app;
 import java.util.Scanner;
 
 import com.bptn.mini_banking_app.model.AccountModel;
+import com.bptn.mini_banking_app.service.AuthService;
 import com.bptn.mini_banking_app.service.BankService;
+import com.bptn.mini_banking_app.ui.AdminMenuUI;
 import com.bptn.mini_banking_app.ui.ColorsUI;
 import com.bptn.mini_banking_app.ui.CustomerMenuUI;
 import com.bptn.mini_banking_app.util.ScreenUtil;
 
+import java.util.*;
+
 public class Main {
 
-  public static void main(String[] args) {
+    public static void main(String[] args) {
 
-      Scanner scanner = new Scanner(System.in);
-      AccountModel accountModel = new AccountModel("6107484909", "Kingsley");
-      BankService bank = new BankService(accountModel);
-      System.out.println("MY_ACCOUNT: " + accountModel.getAccountNumber());
+        BankService bank = new BankService();
+        AuthService auth = new AuthService();
+        Scanner scanner = new Scanner(System.in);
 
-      // Add mock accounts for transfers
-      bank.mockAccounts(new AccountModel("6101234567", "King"));
-      bank.mockAccounts(new AccountModel("5129876543", "Jeff"));
-      bank.mockAccounts(new AccountModel("3145556666", "Aquib"));
-      
-      boolean running = true;
+        boolean running = true;
+        boolean adminVisible = false;
+        final String SECRET_COMMAND = "unlock123";
 
-      while (running) {
+        while (running) {
+            System.out.println(ColorsUI.BLUE + "\n=== MINI BANKING SYSTEM ===" + ColorsUI.RESET);
 
-          ScreenUtil.clearScreen();
-          CustomerMenuUI.show(bank, accountModel);
+            Map<Integer, String> menuMap = new LinkedHashMap<>();
+            int optionNumber = 1;
 
-          int choice = scanner.nextInt();
-          
-          switch(choice) {
-		          case 1:
-		        	  System.out.print("Enter name: ");
-	                    scanner.nextLine();
-	                    String name = scanner.nextLine();
+            menuMap.put(optionNumber++, "Customer Sign Up");
+            menuMap.put(optionNumber++, "Customer Login");
+            if (adminVisible) menuMap.put(optionNumber++, "Admin Login");
+            menuMap.put(optionNumber, "Exit");
 
-	                    AccountModel acc = bank.createAccount(accountModel.getAccountNumber(),name);
+            // Display menu
+            for (Map.Entry<Integer, String> entry : menuMap.entrySet()) {
+                System.out.println(ColorsUI.CYAN + entry.getKey() + ". " + entry.getValue() + ColorsUI.RESET);
+            }
 
-	                    System.out.println(ColorsUI.GREEN +
-	                            "Account created! ID: " + acc.getAccountNumber() +
-	                            ColorsUI.RESET);
-	                    ScreenUtil.pause();
-	                    break;
+            System.out.print(ColorsUI.YELLOW + "Choose option (or type secret code): " + ColorsUI.RESET);
+            String input = scanner.nextLine();
 
-		          case 2:
-		        	  System.out.print("Accounts!");
-		              break;
-		
-		          case 3:
-		
-		              System.out.print("Account ID: ");
-		              break;
-		
-		          case 4:
-		
-		              System.out.print("Account ID: ");
-		              break;
-		
-		          case 5:
-		
-		              System.out.print("From Account: ");
-		              int from = scanner.nextInt();
-		
-		              System.out.print("To Account: ");
-		              int to = scanner.nextInt();
-		
-		              System.out.print("Amount: ");
-		              double amount = scanner.nextDouble();
-		
-		             
-		              break;
-		
-		          case 6:
-		
-		              System.out.print("Account ID: ");
-		              int id = scanner.nextInt();
-		              break;
-		
-		          case 7:
-		              running = false;
-		              break;
-          }
+            // 🔐 Secret admin unlock
+            if (!adminVisible && input.equalsIgnoreCase(SECRET_COMMAND)) {
+                adminVisible = true;
+                System.out.println(ColorsUI.GREEN + "🔑 Admin access unlocked!" + ColorsUI.RESET);
+                continue;
+            }
 
+            int option;
+            try {
+                option = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println(ColorsUI.RED + "Invalid input. Try again." + ColorsUI.RESET);
+                continue;
+            }
 
-      }
+            String selected = menuMap.get(option);
+            if (selected == null) {
+                System.out.println(ColorsUI.RED + "Invalid choice. Try again." + ColorsUI.RESET);
+                continue;
+            }
 
-  }
+            switch (selected) {
+
+                // ✅ SIGN UP
+                case "Customer Sign Up":
+                    System.out.println(ColorsUI.BLUE + "\n=== CUSTOMER SIGN UP ===" + ColorsUI.RESET);
+
+                    System.out.print("Enter your name: ");
+                    String name = scanner.nextLine();
+
+                    System.out.print("Set a 4-digit PIN: ");
+                    String pin = scanner.nextLine();
+
+                    AccountModel newAcc = bank.createAccount(name, pin);
+
+                    System.out.println(ColorsUI.GREEN +
+                            "✅ Account created! Your Account Number is: " +
+                            newAcc.getAccountNumber() +
+                            ColorsUI.RESET);
+                    break;
+
+                // ✅ LOGIN
+                case "Customer Login":
+                    if (bank.getAllAccounts().isEmpty()) {
+                        System.out.println(ColorsUI.RED +
+                                "No accounts exist. Please sign up first!" +
+                                ColorsUI.RESET);
+                        break;
+                    }
+
+                    System.out.print("Enter Account Number: ");
+                    String accNumber = scanner.nextLine();
+
+                    System.out.print("Enter PIN: ");
+                    String loginPin = scanner.nextLine();
+
+                    AccountModel acc = auth.customerLogin(bank.getAllAccounts(), accNumber, loginPin);
+
+                    if (acc != null) {
+                        System.out.println(ColorsUI.GREEN + "Login successful!" + ColorsUI.RESET);
+                        CustomerMenuUI.show(bank, acc);
+                    } else {
+                        System.out.println(ColorsUI.RED + "Invalid credentials!" + ColorsUI.RESET);
+                    }
+                    break;
+                case "Admin Login":
+                    if (auth.adminLogin()) {
+                        AdminMenuUI.show(bank);
+                    }
+                    break;
+                case "Exit":
+                    running = false;
+                    break;
+            }
+        }
+
+        System.out.println(ColorsUI.MAGENTA + "Exiting system. Goodbye!" + ColorsUI.RESET);
+    }
 }
