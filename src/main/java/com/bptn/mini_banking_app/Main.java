@@ -77,7 +77,7 @@ public class Main {
                     AccountModel newAcc = bank.createAccount(name, pin);
 
                     System.out.println(ColorsUI.GREEN +
-                            "✅ Account created! Your Account Number is: " +
+                            "Account created! Your Account Number is: " +
                             newAcc.getAccountNumber() +
                             ColorsUI.RESET);
                     break;
@@ -118,6 +118,6 @@ public class Main {
             }
         }
 
-        System.out.println(ColorsUI.MAGENTA + "Exiting system. Goodbye!" + ColorsUI.RESET);
+        System.out.println(ColorsUI.MAGENTA + "Exiting system... Goodbye!" + ColorsUI.RESET);
     }
 }
