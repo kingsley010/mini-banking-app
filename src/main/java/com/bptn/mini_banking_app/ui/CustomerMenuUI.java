@@ -24,11 +24,11 @@ public class CustomerMenuUI {
             System.out.print(ColorsUI.YELLOW + "Choose option: " + ColorsUI.RESET);
 
             int choice;
-            
+
             try {
                 choice = Integer.parseInt(scanner.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println(ColorsUI.RED + 
+                System.out.println(ColorsUI.RED +
                     "Invalid input! Please enter a number from the list." + ColorsUI.RESET);
                 continue; 
             }
@@ -38,7 +38,7 @@ public class CustomerMenuUI {
                     System.out.println(ColorsUI.GREEN + "Balance: " + accountModel.getBalance() + ColorsUI.RESET);
                     break;
                 case 2:
-                	double deposit = InputValidationHelperUtil.getValidDouble(scanner, "Enter deposit amount: ");
+                    double deposit = InputValidationHelperUtil.getValidDouble(scanner, "Enter deposit amount: ");
                     accountModel.personalDeposit(deposit);
                     System.out.println(ColorsUI.GREEN + "Deposit successful!" + ColorsUI.RESET);
                     break;
@@ -53,10 +53,10 @@ public class CustomerMenuUI {
                     }
                     break;
                 case 4:
-                    bank.transfer(scanner);
+                    bank.transfer(accountModel, scanner);
                     break;
                 case 5:
-                	System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
+                    System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
                     for (TransactionModel transaction : accountModel.getTransactions()) {
                         String type = transaction.getType();
                         String color;
@@ -71,11 +71,11 @@ public class CustomerMenuUI {
                     }
                     break;
                 case 6:
-                	running = false;
+                    running = false;
                     System.out.println(ColorsUI.GREEN + "Logging out... Goodbye!" + ColorsUI.RESET);
                     break;
                 default:
-                    System.out.println(ColorsUI.RED + "Invalid choice!. Please choose a valid number from the list" + ColorsUI.RESET);
+                    System.out.println(ColorsUI.RED + "Invalid choice! Please choose a valid number from the list" + ColorsUI.RESET);
             }
         }
     }

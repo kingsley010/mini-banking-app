@@ -33,6 +33,8 @@ public class BankService {
 
     /**
      * ADD MOCK ACCOUNTS
+     * @param accountNumber, bankName
+     * @return boolean
      */
     public void mockAccounts(AccountModel account) {
         accountModels.put(account.getAccountNumber(), account);
@@ -40,6 +42,8 @@ public class BankService {
 
     /**
      * CREATE ACCOUNT
+     * @param owner, string
+     * @return AccountModel
      */
     public AccountModel createAccount(String owner, String pin) {
 
@@ -59,6 +63,8 @@ public class BankService {
 
     /**
      * FINDBYID
+     * @param accountNumber
+     * @return AccountModel
      */
     public AccountModel findById(String accountNumber) {
         return accountModels.get(accountNumber);
@@ -66,6 +72,9 @@ public class BankService {
 
     /**
      * FINDBYNAME
+     * @param name
+     * @return List<AccountModel>
+     * 
      */
     public List<AccountModel> findByName(String name) {
         List<AccountModel> result = new ArrayList<>();
@@ -77,6 +86,8 @@ public class BankService {
 
     /**
      * GET ACCOUNT
+     * @param accountNumber
+     * @return AccountModel
      */
     public AccountModel getAccount(String accountNumber) {
         return accountModels.get(accountNumber);
@@ -84,6 +95,8 @@ public class BankService {
 
     /**
      * GET ALL ACCOUNTS
+     * @param 
+     * @return Collection<AccountModel>
      */
     public Collection<AccountModel> getAllAccounts() {
         return accountModels.values();
@@ -91,6 +104,8 @@ public class BankService {
 
     /**
      * TRANSFER (uses logged-in user)
+     * @param fromAccount, scanner
+     * @return void
      */
     public void transfer(AccountModel fromAccount, Scanner scanner) {
 
@@ -134,7 +149,9 @@ public class BankService {
         }
     }
 
-    // Transfer logic
+    /**
+     * TRANSFER LOGIC
+     */
     public boolean transfer(AccountModel transferFrom, AccountModel transferTo, double amount) {
         if (!transferFrom.withdraw(amount)) {
             transferFrom.recordFailedTransaction("TRANSFER TO " + transferTo.getOwner(), amount, "Insufficient funds");

@@ -1,6 +1,6 @@
 package com.bptn.mini_banking_app.service;
 
-import java.util.Map;
+import java.util.Collection;
 import java.util.Scanner;
 import com.bptn.mini_banking_app.model.AccountModel;
 
@@ -9,6 +9,11 @@ public class AuthService {
     private static final String ADMIN_PIN = "1234";
     private Scanner scanner = new Scanner(System.in);
 
+    /**
+     * ADMIN LOGIN
+     * @param
+     * @return boolean
+     */
     public boolean adminLogin() {
         System.out.println("===== ADMIN LOGIN =====");
         for (int i = 1; i <= 3; i++) {
@@ -24,20 +29,37 @@ public class AuthService {
         return false;
     }
 
-    public AccountModel customerLogin(Map<Integer, AccountModel> accounts) {
+    /**
+     * CUSTOMER LOGIN
+     * @param accounts, accountNumber, pin
+     * @return boolean
+     */
+    public AccountModel customerLogin(Collection<AccountModel> accounts, String accountNumber, String pin) {
+
         System.out.println("===== CUSTOMER LOGIN =====");
+
         for (int i = 1; i <= 3; i++) {
-            System.out.print("Enter Account ID: ");
-            int id = Integer.parseInt(scanner.nextLine());
-            System.out.print("Enter PIN: ");
-            String pin = scanner.nextLine();
-            AccountModel account = accounts.get(id);
-            if (account != null && account.getPin().equals(pin)) {
-                System.out.println("Customer login successful! Welcome " + account.getOwner());
-                return account;
+
+            for (AccountModel account : accounts) {
+                if (account.getAccountNumber().equals(accountNumber) &&
+                    account.getPin().equals(pin)) {
+
+                    System.out.println("Customer login successful! Welcome " + account.getOwner());
+                    return account;
+                }
             }
+
             System.out.println("Invalid credentials. Attempt " + i + "/3");
+
+            if (i < 3) {
+                System.out.print("Enter Account Number: ");
+                accountNumber = scanner.nextLine();
+
+                System.out.print("Enter PIN: ");
+                pin = scanner.nextLine();
+            }
         }
+
         System.out.println("Too many failed attempts.");
         return null;
     }

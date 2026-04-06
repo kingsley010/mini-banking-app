@@ -2,7 +2,6 @@ package com.bptn.mini_banking_app.ui;
 
 import java.util.List;
 import java.util.Scanner;
-
 import com.bptn.mini_banking_app.model.AccountModel;
 import com.bptn.mini_banking_app.service.BankService;
 
@@ -33,7 +32,7 @@ public class AdminMenuUI {
                     System.out.println(ColorsUI.GREEN + "Account created! ID: " + account.getAccountNumber() + ColorsUI.RESET);
                     break;
                 case 2:
-                	TableUI.printAccounts(bank.getAllAccounts());
+                    TableUI.printAccounts(bank.getAllAccounts());
                     break;
                 case 3:
                     System.out.print("Search by name: ");
