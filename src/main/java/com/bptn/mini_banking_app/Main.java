@@ -8,8 +8,6 @@ import com.bptn.mini_banking_app.service.BankService;
 import com.bptn.mini_banking_app.ui.AdminMenuUI;
 import com.bptn.mini_banking_app.ui.ColorsUI;
 import com.bptn.mini_banking_app.ui.CustomerMenuUI;
-import com.bptn.mini_banking_app.util.ScreenUtil;
-
 import java.util.*;
 
 public class Main {
@@ -43,7 +41,7 @@ public class Main {
             System.out.print(ColorsUI.YELLOW + "Choose option (or type secret code): " + ColorsUI.RESET);
             String input = scanner.nextLine();
 
-            // 🔐 Secret admin unlock
+            // Secret admin unlock
             if (!adminVisible && input.equalsIgnoreCase(SECRET_COMMAND)) {
                 adminVisible = true;
                 System.out.println(ColorsUI.GREEN + "🔑 Admin access unlocked!" + ColorsUI.RESET);
@@ -66,7 +64,7 @@ public class Main {
 
             switch (selected) {
 
-                // ✅ SIGN UP
+                // SIGN UP
                 case "Customer Sign Up":
                     System.out.println(ColorsUI.BLUE + "\n=== CUSTOMER SIGN UP ===" + ColorsUI.RESET);
 
@@ -84,7 +82,7 @@ public class Main {
                             ColorsUI.RESET);
                     break;
 
-                // ✅ LOGIN
+                // LOGIN
                 case "Customer Login":
                     if (bank.getAllAccounts().isEmpty()) {
                         System.out.println(ColorsUI.RED +
@@ -108,6 +106,7 @@ public class Main {
                         System.out.println(ColorsUI.RED + "Invalid credentials!" + ColorsUI.RESET);
                     }
                     break;
+
                 case "Admin Login":
                     if (auth.adminLogin()) {
                         AdminMenuUI.show(bank);
