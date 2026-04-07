@@ -19,8 +19,11 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         
         // Add mock accounts for transfers
+        // CIBC
         bank.mockAccounts(new AccountModel("6101234567", "King", "0000"));
+        // TD
         bank.mockAccounts(new AccountModel("5129876543", "Jeff", "0000"));
+        // BMO
         bank.mockAccounts(new AccountModel("3145556666", "Aquib", "0000"));
 
         boolean running = true;
@@ -35,7 +38,9 @@ public class Main {
 
             menuMap.put(optionNumber++, "Customer Sign Up");
             menuMap.put(optionNumber++, "Customer Login");
-            if (adminVisible) menuMap.put(optionNumber++, "Admin Login");
+            if (adminVisible) {
+            	menuMap.put(optionNumber++, "Admin Login");
+            } 
             menuMap.put(optionNumber, "Exit");
 
             // Display menu
@@ -46,7 +51,7 @@ public class Main {
             System.out.print(ColorsUI.YELLOW + "Choose option (or type secret code): " + ColorsUI.RESET);
             String input = scanner.nextLine();
 
-            // Secret admin unlock
+            // Secret administrator unlock
             if (!adminVisible && input.equalsIgnoreCase(SECRET_COMMAND)) {
                 adminVisible = true;
                 System.out.println(ColorsUI.GREEN + "Admin access unlocked!" + ColorsUI.RESET);
@@ -68,7 +73,6 @@ public class Main {
             }
 
             switch (selected) {
-
                 // SIGN UP
                 case "Customer Sign Up":
                     System.out.println(ColorsUI.BLUE + "\n=== CUSTOMER SIGN UP ===" + ColorsUI.RESET);
@@ -81,18 +85,14 @@ public class Main {
 
                     AccountModel newAcc = bank.createAccount(name, pin);
 
-                    System.out.println(ColorsUI.GREEN +
-                            "Account created! Your Account Number is: " +
-                            newAcc.getAccountNumber() +
+                    System.out.println(ColorsUI.GREEN + "Account created! Your Account Number is: " + newAcc.getAccountNumber() +
                             ColorsUI.RESET);
                     break;
 
                 // LOGIN
                 case "Customer Login":
                     if (bank.getAllAccounts().isEmpty()) {
-                        System.out.println(ColorsUI.RED +
-                                "Not signed up?. Please sign up first!" +
-                                ColorsUI.RESET);
+                        System.out.println(ColorsUI.RED + "Not signed up?. Please sign up first!" + ColorsUI.RESET);
                         break;
                     }
 

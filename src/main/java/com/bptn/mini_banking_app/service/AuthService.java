@@ -16,15 +16,24 @@ public class AuthService {
      */
     public boolean adminLogin() {
         System.out.println("===== ADMIN LOGIN =====");
-        for (int i = 1; i <= 3; i++) {
+
+        int attempts = 1;
+
+        do {
             System.out.print("Enter Admin PIN: ");
             String pin = scanner.nextLine();
+
             if (pin.equals(ADMIN_PIN)) {
                 System.out.println("Admin login successful!");
                 return true;
             }
-            System.out.println("Incorrect PIN. Attempt " + i + "/3");
-        }
+
+            System.out.println("Incorrect PIN. Attempt " + attempts + "/3");
+
+            attempts++;
+
+        } while (attempts <= 3);
+
         System.out.println("Too many failed attempts.");
         return false;
     }
@@ -38,27 +47,30 @@ public class AuthService {
 
         System.out.println("===== CUSTOMER LOGIN =====");
 
-        for (int i = 1; i <= 3; i++) {
+        int attempts = 1;
+
+        do {
 
             for (AccountModel account : accounts) {
-                if (account.getAccountNumber().equals(accountNumber) &&
-                    account.getPin().equals(pin)) {
-
+                if (account.getAccountNumber().equals(accountNumber) && account.getPin().equals(pin)) {
                     System.out.println("Customer login successful! Welcome " + account.getOwner());
                     return account;
                 }
             }
 
-            System.out.println("Invalid credentials. Attempt " + i + "/3");
+            System.out.println("Invalid credentials. Attempt " + attempts + "/3");
 
-            if (i < 3) {
+            if (attempts < 3) {
                 System.out.print("Enter Account Number: ");
                 accountNumber = scanner.nextLine();
 
                 System.out.print("Enter PIN: ");
                 pin = scanner.nextLine();
             }
-        }
+
+            attempts++;
+
+        } while (attempts <= 3);
 
         System.out.println("Too many failed attempts...");
         return null;
