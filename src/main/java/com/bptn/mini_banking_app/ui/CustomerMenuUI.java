@@ -14,7 +14,7 @@ public class CustomerMenuUI {
         boolean running = true;
 
         while (running) {
-            System.out.println(ColorsUI.BLUE + "\n=== CUSTOMER MENU ===" + ColorsUI.RESET);
+            System.out.println(ColorsUI.BLUE + "\n===== CUSTOMER MENU =====" + ColorsUI.RESET);
             System.out.println(ColorsUI.CYAN + "1. View Balance");
             System.out.println("2. Deposit");
             System.out.println("3. Withdraw");
@@ -56,7 +56,7 @@ public class CustomerMenuUI {
                     bank.transfer(accountModel, scanner);
                     break;
                 case 5:
-                    System.out.println(ColorsUI.MAGENTA + "=== TRANSACTIONS ===" + ColorsUI.RESET);
+                    System.out.println(ColorsUI.MAGENTA + "===== TRANSACTIONS =====" + ColorsUI.RESET);
                     for (TransactionModel transaction : accountModel.getTransactions()) {
                         String type = transaction.getType();
                         String color;

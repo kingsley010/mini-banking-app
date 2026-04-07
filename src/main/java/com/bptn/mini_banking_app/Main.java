@@ -31,7 +31,7 @@ public class Main {
         final String SECRET_COMMAND = "unlock123";
 
         while (running) {
-            System.out.println(ColorsUI.BLUE + "\n=== MINI BANKING SYSTEM ===" + ColorsUI.RESET);
+            System.out.println(ColorsUI.BLUE + "\n===== MINI BANKING SYSTEM =====" + ColorsUI.RESET);
 
             Map<Integer, String> menuMap = new LinkedHashMap<>();
             int optionNumber = 1;

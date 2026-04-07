@@ -12,7 +12,7 @@ public class AdminMenuUI {
         Scanner scanner = new Scanner(System.in);
 
         while (running) {
-            System.out.println(ColorsUI.BLUE + "\n=== ADMIN MENU ===" + ColorsUI.RESET);
+            System.out.println(ColorsUI.BLUE + "\n===== ADMIN MENU =====" + ColorsUI.RESET);
             System.out.println(ColorsUI.CYAN + "1. Create Account");
             System.out.println("2. View All Accounts");
             System.out.println("3. Search Accounts");
