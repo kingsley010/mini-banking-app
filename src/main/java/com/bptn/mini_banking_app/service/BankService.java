@@ -143,27 +143,26 @@ public class BankService {
             return;
         }
 
-        String result = transfer(fromAccount, toAccount, amountToTransfer);
-        if (result.equals(TRANSFER_SUCCESS)) {
+        if (transfer(fromAccount, toAccount, amountToTransfer)) {
             System.out.println(ColorsUI.GREEN + "Transfer of $" + amountToTransfer + " to " + toAccount.getOwner() + " successful!" + ColorsUI.RESET);
         } else {
-        	System.out.println(ColorsUI.RED + result + ColorsUI.RESET);
+            System.out.println(ColorsUI.RED + "Insufficient funds!" + ColorsUI.RESET);
         }
     }
 
     /**
      * TRANSFER LOGIC
      */
-    public String transfer(AccountModel transferFrom, AccountModel transferTo, double amount) {
+    public boolean transfer(AccountModel transferFrom, AccountModel transferTo, double amount) {
         if (!transferFrom.withdraw(amount)) {
             transferFrom.recordFailedTransaction("TRANSFER TO " + transferTo.getOwner(), amount, "Insufficient funds");
-            return "Insufficient funds!";
+            return false;
         }
 
         transferTo.externalTransfer(amount);
         transferFrom.getTransactions().add(new TransactionModel("TRANSFER TO " + transferTo.getOwner(), amount, TransactionType.TRANSFER));
         transferTo.getTransactions().add(new TransactionModel("TRANSFER FROM " + transferFrom.getOwner(), amount, TransactionType.TRANSFER));
-        return "SUCCESS";
+        return true;
     }
 
     /**
