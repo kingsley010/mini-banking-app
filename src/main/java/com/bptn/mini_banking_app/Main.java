@@ -17,6 +17,11 @@ public class Main {
         BankService bank = new BankService();
         AuthService auth = new AuthService();
         Scanner scanner = new Scanner(System.in);
+        
+        // Add mock accounts for transfers
+        bank.mockAccounts(new AccountModel("6101234567", "King", "0000"));
+        bank.mockAccounts(new AccountModel("5129876543", "Jeff", "0000"));
+        bank.mockAccounts(new AccountModel("3145556666", "Aquib", "0000"));
 
         boolean running = true;
         boolean adminVisible = false;
@@ -44,7 +49,7 @@ public class Main {
             // Secret admin unlock
             if (!adminVisible && input.equalsIgnoreCase(SECRET_COMMAND)) {
                 adminVisible = true;
-                System.out.println(ColorsUI.GREEN + "🔑 Admin access unlocked!" + ColorsUI.RESET);
+                System.out.println(ColorsUI.GREEN + "Admin access unlocked!" + ColorsUI.RESET);
                 continue;
             }
 
@@ -86,22 +91,23 @@ public class Main {
                 case "Customer Login":
                     if (bank.getAllAccounts().isEmpty()) {
                         System.out.println(ColorsUI.RED +
-                                "No accounts exist. Please sign up first!" +
+                                "Not signed up?. Please sign up first!" +
                                 ColorsUI.RESET);
                         break;
                     }
 
                     System.out.print("Enter Account Number: ");
-                    String accNumber = scanner.nextLine();
+                    String accountNumber = scanner.nextLine();
 
                     System.out.print("Enter PIN: ");
                     String loginPin = scanner.nextLine();
 
-                    AccountModel acc = auth.customerLogin(bank.getAllAccounts(), accNumber, loginPin);
+                    AccountModel account = auth.customerLogin(bank.getAllAccounts(), accountNumber, loginPin);
 
-                    if (acc != null) {
+                    if (account != null) {
                         System.out.println(ColorsUI.GREEN + "Login successful!" + ColorsUI.RESET);
-                        CustomerMenuUI.show(bank, acc);
+                        bank.mockAccounts(account);
+                        CustomerMenuUI.show(bank, account);
                     } else {
                         System.out.println(ColorsUI.RED + "Invalid credentials!" + ColorsUI.RESET);
                     }

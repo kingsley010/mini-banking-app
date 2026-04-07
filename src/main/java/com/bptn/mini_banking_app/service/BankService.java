@@ -14,10 +14,12 @@ import java.util.Scanner;
 
 public class BankService {
 
-    private static final String prefixNumber = "610";
+    private static final String PREFIX_NUMBER = "610";
+    private static final String TRANSFER_SUCCESS = "SUCCESS";
     private Map<String, AccountModel> accountModels = new HashMap<>();
     private Map<Integer, String> bankNames = new HashMap<>();
     private Map<String, String> bankPrefixes = new HashMap<>();
+    private Map<String, AccountModel> beneficiaryAccounts = new HashMap<>();
 
     public BankService() {
         // Bank menu
@@ -37,7 +39,7 @@ public class BankService {
      * @return boolean
      */
     public void mockAccounts(AccountModel account) {
-        accountModels.put(account.getAccountNumber(), account);
+    	beneficiaryAccounts.put(account.getAccountNumber(), account);
     }
 
     /**
@@ -49,7 +51,7 @@ public class BankService {
 
         String accountNumber;
         do {
-            String prefix = prefixNumber;
+            String prefix = PREFIX_NUMBER;
             int randomNum = (int)(Math.random() * 1_000_0000);
             String randomDigits = String.format("%07d", randomNum);
             accountNumber = prefix + randomDigits;
@@ -129,8 +131,7 @@ public class BankService {
 
         AccountModel toAccount = accountModels.get(recipientAccountNumber);
         if (toAccount == null) {
-            System.out.println(ColorsUI.RED + "Account not found!" + ColorsUI.RESET);
-            return;
+        	toAccount = beneficiaryAccounts.get(recipientAccountNumber);
         }
 
         System.out.println(ColorsUI.MAGENTA + "Recipient: " + toAccount.getOwner() + ColorsUI.RESET);
@@ -142,26 +143,27 @@ public class BankService {
             return;
         }
 
-        if (transfer(fromAccount, toAccount, amountToTransfer)) {
+        String result = transfer(fromAccount, toAccount, amountToTransfer);
+        if (result.equals(TRANSFER_SUCCESS)) {
             System.out.println(ColorsUI.GREEN + "Transfer of $" + amountToTransfer + " to " + toAccount.getOwner() + " successful!" + ColorsUI.RESET);
         } else {
-            System.out.println(ColorsUI.RED + "Transfer failed!" + ColorsUI.RESET);
+        	System.out.println(ColorsUI.RED + result + ColorsUI.RESET);
         }
     }
 
     /**
      * TRANSFER LOGIC
      */
-    public boolean transfer(AccountModel transferFrom, AccountModel transferTo, double amount) {
+    public String transfer(AccountModel transferFrom, AccountModel transferTo, double amount) {
         if (!transferFrom.withdraw(amount)) {
             transferFrom.recordFailedTransaction("TRANSFER TO " + transferTo.getOwner(), amount, "Insufficient funds");
-            return false;
+            return "Insufficient funds!";
         }
 
         transferTo.externalTransfer(amount);
         transferFrom.getTransactions().add(new TransactionModel("TRANSFER TO " + transferTo.getOwner(), amount, TransactionType.TRANSFER));
         transferTo.getTransactions().add(new TransactionModel("TRANSFER FROM " + transferFrom.getOwner(), amount, TransactionType.TRANSFER));
-        return true;
+        return "SUCCESS";
     }
 
     /**
