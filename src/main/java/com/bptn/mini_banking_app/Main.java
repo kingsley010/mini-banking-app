@@ -8,6 +8,8 @@ import com.bptn.mini_banking_app.service.BankService;
 import com.bptn.mini_banking_app.ui.AdminMenuUI;
 import com.bptn.mini_banking_app.ui.ColorsUI;
 import com.bptn.mini_banking_app.ui.CustomerMenuUI;
+import com.bptn.mini_banking_app.util.SignUpValidationHelperUtil;
+
 import java.util.*;
 
 public class Main {
@@ -77,11 +79,35 @@ public class Main {
                 case "Customer Sign Up":
                     System.out.println(ColorsUI.BLUE + "\n=== CUSTOMER SIGN UP ===" + ColorsUI.RESET);
 
-                    System.out.print("Enter your name: ");
-                    String name = scanner.nextLine();
+                    String name;
+                    while (true) {
+                        System.out.print("Enter your name: ");
+                        name = scanner.nextLine();
 
-                    System.out.print("Set a 4-digit PIN: ");
-                    String pin = scanner.nextLine();
+                        // Only letters (allow space if needed)
+                        if (name != null && name.matches("^[A-Za-z ]+$")) {
+                            break;
+                        }
+
+                        System.out.println(ColorsUI.RED +
+                                "Invalid name! Only letters allowed." +
+                                ColorsUI.RESET);
+                    }
+
+                    String pin;
+                    while (true) {
+                        System.out.print("Set a 4-digit PIN: ");
+                        pin = scanner.nextLine();
+
+                        // Exactly 4 digits
+                        if (pin != null && pin.matches("^\\d{4}$")) {
+                            break;
+                        }
+
+                        System.out.println(ColorsUI.RED +
+                                "Invalid PIN! Must be exactly 4 digits." +
+                                ColorsUI.RESET);
+                    }
 
                     AccountModel newAcc = bank.createAccount(name, pin);
 
