@@ -111,7 +111,7 @@ public class BankService {
      */
     public void transfer(AccountModel fromAccount, Scanner scanner) {
 
-        System.out.print("Enter transfer amount: ");
+//        System.out.print("Enter transfer amount: ");
         double amountToTransfer = InputValidationHelperUtil.getValidDouble(scanner, "Enter amount to transfer: ");
 
         System.out.print("Enter recipient account number: ");

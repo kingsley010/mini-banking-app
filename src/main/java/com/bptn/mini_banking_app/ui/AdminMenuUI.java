@@ -20,7 +20,14 @@ public class AdminMenuUI {
             System.out.println("5. Logout" + ColorsUI.RESET);
             System.out.print(ColorsUI.YELLOW + "Choose option: " + ColorsUI.RESET);
 
-            int choice = Integer.parseInt(scanner.nextLine());
+            int choice;
+            
+            try {
+            	choice = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println(ColorsUI.RED + "Invalid input. Try again." + ColorsUI.RESET);
+                continue;
+            }
 
             switch (choice) {
                 case 1:

@@ -21,7 +21,9 @@ public class GraphUI {
             int bars = (int) ((acc.getBalance() / maxBalance) * maxBarLength);
 
             System.out.printf(ColorsUI.CYAN + "%-10s " + ColorsUI.RESET, acc.getOwner());
-            for (int i = 0; i < bars; i++) System.out.print(ColorsUI.GREEN + "==" + ColorsUI.RESET);
+            for (int i = 0; i < bars; i++) {
+            	System.out.print(ColorsUI.GREEN + "==" + ColorsUI.RESET);
+            }
             System.out.printf(" %.2f\n", acc.getBalance());
         }
     }

@@ -47,6 +47,7 @@ public class CustomerMenuUI {
 
                     if (accountModel.withdraw(withdrawAmount)) {
                         System.out.println(ColorsUI.YELLOW + "Withdrawal successful!" + ColorsUI.RESET);
+                        System.out.println(ColorsUI.YELLOW + "Your balance is: " + accountModel.getBalance() + ColorsUI.RESET);
                     } else {
                         System.out.println(ColorsUI.RED + "Insufficient funds!" + ColorsUI.RESET);
                         accountModel.recordFailedTransaction("WITHDRAW", withdrawAmount, "Insufficient funds");

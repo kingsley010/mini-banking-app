@@ -17,7 +17,7 @@ public class AccountModel {
         this.accountNumber = accountNumber;
         this.owner = owner;
         this.pin = pin;
-        this.balance = 0;
+        this.balance = 250.00;
     }
 
     public String getAccountNumber() {
@@ -43,6 +43,7 @@ public class AccountModel {
     public void personalDeposit(double amount) {
     	if (amount <= 0) {
     		System.out.println(ColorsUI.RED + "Invalid!, please use a valid amount" + ColorsUI.RESET);
+    		return;
     	}
         balance += amount;
         transactions.add(new TransactionModel("CREDIT", amount, TransactionType.CREDIT));
@@ -51,6 +52,7 @@ public class AccountModel {
     public void externalTransfer(double amount) {
     	if (amount <= 0) {
     		System.out.println(ColorsUI.RED + "Invalid!, please use a valid amount to transfer" + ColorsUI.RESET);
+    		return;
     	}
         transactions.add(new TransactionModel("TRANSFER", amount, TransactionType.TRANSFER));
     }
