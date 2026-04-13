@@ -1,5 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/8Sw7cq8n)
-
 # Mini Banking App
 # Overview
 The Mini Banking App is a console-based banking simulation written in Java, designed to demonstrate key object-oriented programming concepts such as inheritance, encapsulation, abstraction, and modular design. The application allows customers to manage accounts and perform basic banking operations, while admins can manage accounts and view system-wide statistics.
